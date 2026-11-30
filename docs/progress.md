@@ -322,4 +322,4 @@ npx lighthouse http://127.0.0.1:3000/admin --preset=desktop --only-categories=pe
 - [x] Запись в dig + prod реестре; публичный `/admin/api/public/services/template/seo` = 200
 - [x] Скрипт 5-й карточки `cms-home-add-template-card.ts`; черновик dig без media / без publish
 - [ ] Картинка media → publish главной (после файла + «задеплой»)
-- [ ] isDeployed=true после подъёма каталога (по команде Алексея)
+- [x] isDeployed=true на проде (`cmx31551b0000crwfeg80pz3t`); хаб не деплоили

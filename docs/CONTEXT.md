@@ -30,7 +30,7 @@
 | https://chat.vaybik.ru        | ИИ-ассистент (виджет на vaybik.ru + сервис чата) | репо [vaybik-chat](https://github.com/bilarius1-tech/vaybik-chat); виджет с хаба (`site.chatWidget`) | прод виджета на главной vaybik.ru |
 | https://design.vaybik.ru      | Дизайн Атлас (сайт + /primer)                    | внешний; в реестре хаба `design-atlas` | сайт 200; DNS/Traefik не трогаем из хаба |
 | https://lead.vaybik.ru        | «Лиды Профи/YouDo» — внутренний кабинет студии       | репо [vaybik-leads](https://github.com/bilarius1-tech/vaybik-leads); в хабе slug `lead` | health 200; SSO хаба на проде (`f4ba7e2`) |
-| https://template.vaybik.ru    | «Вайбик каталог» — бесплатный каталог сервисов/сайтов | `/opt/apps/vaybik-template` (репо не писать из хаба); slug `template` | в реестре; isDeployed=false; контейнер ещё не поднят |
+| https://template.vaybik.ru    | «Вайбик каталог» — бесплатный каталог сервисов/сайтов | `/opt/apps/vaybik-template` (репо не писать из хаба); slug `template` | в реестре; isDeployed=true; health 200 |
 
 Не относится к Вайбику, не трогать отсюда: сайт стоматологии цауне-дентал.рф (хостинг HandyHost).
 
@@ -45,7 +45,7 @@
 - **Источник правды — админка.** Промпт 8 (PARTNER) отложен; Client ≠ Partner. Кабинет-аналитика — позже.
 - Деплой/cutover: всегда unset `POSTGRES_*` и `SITE_PROD_PRIORITY`/`SITE_PUBLIC_ORIGIN` из shell.
 - Владелец: `bilariuss@yandex.ru` (пароль у Алексея в хранилище, в документах не хранить).
-- Прод-реестр: **Whoami**, **Вайбик (главная)**, CMS site, **Вайбик Чат**, **Дизайн Атлас**, **Лиды Профи/YouDo** (`lead`, не isProduct), **Вайбик каталог** (`template`, EXTERNAL, isDeployed=false). **Region** не трогаем без согласия.
+- Прод-реестр: **Whoami**, **Вайбик (главная)**, CMS site, **Вайбик Чат**, **Дизайн Атлас**, **Лиды Профи/YouDo** (`lead`, не isProduct), **Вайбик каталог** (`template`, EXTERNAL, isDeployed=true). **Region** не трогаем без согласия.
 - Бэкапы: `/var/backups/vaybik` (uid 1001). Метрика на сайте — стандартный код в HTML (код в dig; на проде до «задеплой» ещё баннер).
 
 ## 5. Решения (кратко, новые — снизу)
@@ -123,6 +123,5 @@
 
 1. Картинка для 5-й карточки каталога → media + карточка → publish главной (после «задеплой» / согласия).
 2. «задеплой» хаба: Метрика без баннера + скрипты seed:template (бэкап → одна сборка); curl `/` и `/kontakty/`.
-3. После подъёма каталога — `isDeployed=true` (по команде Алексея).
-4. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
-5. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.
+3. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
+4. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.
