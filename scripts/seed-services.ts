@@ -99,6 +99,20 @@ const DEMO = [
     sortOrder: 6,
     tags: ["mockup", "product"],
   },
+  {
+    slug: "template",
+    name: "Вайбик каталог",
+    url: "https://template.vaybik.ru",
+    healthUrl: "https://template.vaybik.ru/health",
+    description:
+      "Бесплатный каталог сервисов и сайтов. Категории, поиск, карточка, «Подробнее» на исходный сайт.",
+    type: "EXTERNAL" as const,
+    isPublic: true,
+    isDeployed: false,
+    isProduct: true,
+    sortOrder: 7,
+    tags: ["template", "catalog", "product"],
+  },
 ];
 
 async function main() {
