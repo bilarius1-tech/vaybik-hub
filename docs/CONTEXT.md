@@ -1,7 +1,7 @@
 # CONTEXT — память проекта Вайбик
 
 > Читать в начале **каждого** чата и при «открой день». Обновлять при «закрой день» и сразу после любого важного решения.
-> Здесь только факты и решения, без секретов. Последнее обновление: 2026-11-30 (Метрика в HTML без баннера; прод ещё не выкатан).
+> Здесь только факты и решения, без секретов. Последнее обновление: 2026-11-30 (сервис template в реестре; 5-я карточка в черновике dig).
 
 ## 1. Что такое Вайбик
 
@@ -30,6 +30,7 @@
 | https://chat.vaybik.ru        | ИИ-ассистент (виджет на vaybik.ru + сервис чата) | репо [vaybik-chat](https://github.com/bilarius1-tech/vaybik-chat); виджет с хаба (`site.chatWidget`) | прод виджета на главной vaybik.ru |
 | https://design.vaybik.ru      | Дизайн Атлас (сайт + /primer)                    | внешний; в реестре хаба `design-atlas` | сайт 200; DNS/Traefik не трогаем из хаба |
 | https://lead.vaybik.ru        | «Лиды Профи/YouDo» — внутренний кабинет студии       | репо [vaybik-leads](https://github.com/bilarius1-tech/vaybik-leads); в хабе slug `lead` | health 200; SSO хаба на проде (`f4ba7e2`) |
+| https://template.vaybik.ru    | «Вайбик каталог» — бесплатный каталог сервисов/сайтов | `/opt/apps/vaybik-template` (репо не писать из хаба); slug `template` | в реестре; isDeployed=false; контейнер ещё не поднят |
 
 Не относится к Вайбику, не трогать отсюда: сайт стоматологии цауне-дентал.рф (хостинг HandyHost).
 
@@ -44,7 +45,7 @@
 - **Источник правды — админка.** Промпт 8 (PARTNER) отложен; Client ≠ Partner. Кабинет-аналитика — позже.
 - Деплой/cutover: всегда unset `POSTGRES_*` и `SITE_PROD_PRIORITY`/`SITE_PUBLIC_ORIGIN` из shell.
 - Владелец: `bilariuss@yandex.ru` (пароль у Алексея в хранилище, в документах не хранить).
-- Прод-реестр: **Whoami**, **Вайбик (главная)**, CMS site, **Вайбик Чат**, **Дизайн Атлас**, **Лиды Профи/YouDo** (`lead`, не isProduct). **Region** не трогаем без согласия.
+- Прод-реестр: **Whoami**, **Вайбик (главная)**, CMS site, **Вайбик Чат**, **Дизайн Атлас**, **Лиды Профи/YouDo** (`lead`, не isProduct), **Вайбик каталог** (`template`, EXTERNAL, isDeployed=false). **Region** не трогаем без согласия.
 - Бэкапы: `/var/backups/vaybik` (uid 1001). Метрика на сайте — стандартный код в HTML (код в dig; на проде до «задеплой» ещё баннер).
 
 ## 5. Решения (кратко, новые — снизу)
@@ -93,6 +94,7 @@
 - **2026-11-21** — Дашборд-пульт: воркер монтирует `/proc→/host/proc:ro` и `/var→/host/disk:ro` (не весь корень хоста). Сеть из `/proc/net/dev` (+ default route). Stats: `HUB_CHAT_API_SECRET` / новый `HUB_LEADS_API_SECRET`. Region на дашборде — только статус контейнера. Деплой — после «задеплой».
 - **2026-11-22** — Доменное SEO/аналитика — модель `ServiceSeo` (1:1 с Service). Публичный JSON: `/admin/api/public/services/<slug>/seo` (+ зеркало `/seo/services/<slug>.json`). `region` → 404. Счётчики/robots/llms главной — у `vaybik-site-cms`; `SeoPage` остаётся постраничным оверрайдом. Отдельный счётчик на сервис, не общий на все поддомены.
 - **2026-11-30** — Яндекс.Метрика на публичных страницах CMS: стандартный inline `tag.js` + `ym(ID,"init",…)` + noscript `watch/ID` сразу в HTML (без cookie/баннера «Принимаю»). ID только цифры из `ServiceSeo.yandexMetrika`. Preview / без ID — без счётчика. Вебмастер/GSC не трогаем.
+- **2026-11-30** — Сервис `template` (Вайбик каталог): type EXTERNAL, containerNames=[], sortOrder=7, isDeployed=false; ServiceSeo без Метрики/Вебмастера. 5-я карточка «Наши сервисы» — только черновик dig до картинки; главную не публиковали.
 
 ## 6. Договорённости
 
@@ -119,6 +121,8 @@
 
 ## 8. Следующие шаги
 
-1. «задеплой» хаба: Метрика без баннера (бэкап → одна сборка, `NODE_OPTIONS=--max-old-space-size=2048`); curl `/` и `/kontakty/`.
-2. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
-3. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.
+1. Картинка для 5-й карточки каталога → media + карточка → publish главной (после «задеплой» / согласия).
+2. «задеплой» хаба: Метрика без баннера + скрипты seed:template (бэкап → одна сборка); curl `/` и `/kontakty/`.
+3. После подъёма каталога — `isDeployed=true` (по команде Алексея).
+4. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
+5. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.

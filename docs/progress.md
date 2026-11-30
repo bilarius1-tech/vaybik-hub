@@ -315,3 +315,11 @@ npx lighthouse http://127.0.0.1:3000/admin --preset=desktop --only-categories=pe
 - [x] Баннер `vaybik-consent` / cookie убраны; `/js/metrika.js` не подключаем
 - [x] Тесты `consent.test.ts`; dig HTML `/` и `/o-nas/` ( `/kontakty/` → 301 `/o-nas/` )
 - [ ] Прод — только после «задеплой»
+
+## Сервис template (каталог) — 2026-11-30
+
+- [x] Сид `seed:template` (EXTERNAL, sortOrder 7, isDeployed=false); ServiceSeo без Метрики/Вебмастера
+- [x] Запись в dig + prod реестре; публичный `/admin/api/public/services/template/seo` = 200
+- [x] Скрипт 5-й карточки `cms-home-add-template-card.ts`; черновик dig без media / без publish
+- [ ] Картинка media → publish главной (после файла + «задеплой»)
+- [ ] isDeployed=true после подъёма каталога (по команде Алексея)
