@@ -9,7 +9,7 @@ import {
   type SiteAssetVersions,
 } from "./assets";
 import {
-  renderConsentAndAnalytics,
+  renderYandexMetrika,
   renderFaviconLinks,
   renderVerificationMeta,
   type SiteAnalyticsRender,
@@ -511,13 +511,9 @@ export function renderSiteDocument(opts: SiteDocumentOpts): string {
     chatWidgetApplies(opts.chatWidget, opts.path)
       ? renderChatWidgetScript(opts.chatWidget)
       : "";
-  const consentHtml =
+  const metrikaHtml =
     opts.mode === "public"
-      ? renderConsentAndAnalytics({
-          analytics: opts.domain?.analytics,
-          privacyUrl:
-            opts.domain?.privacyUrl || "https://chat.vaybik.ru/privacy",
-        })
+      ? renderYandexMetrika(opts.domain?.analytics)
       : "";
   const scripts = [siteScripts, chatScript].filter(Boolean).join("\n");
 
@@ -559,7 +555,7 @@ ${mobile}
 <main id="main">${body}</main>
 ${assets.afterMain || ""}
 ${footer}
-${consentHtml}
+${metrikaHtml}
 ${scripts}
 </body>
 </html>`;

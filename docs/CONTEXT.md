@@ -1,7 +1,7 @@
 # CONTEXT — память проекта Вайбик
 
 > Читать в начале **каждого** чата и при «открой день». Обновлять при «закрой день» и сразу после любого важного решения.
-> Здесь только факты и решения, без секретов. Последнее обновление: 2026-11-22 (SEO сервисов + 4-я карточка мокапа; деплой ещё нет).
+> Здесь только факты и решения, без секретов. Последнее обновление: 2026-11-30 (Метрика в HTML без баннера; прод ещё не выкатан).
 
 ## 1. Что такое Вайбик
 
@@ -45,7 +45,7 @@
 - Деплой/cutover: всегда unset `POSTGRES_*` и `SITE_PROD_PRIORITY`/`SITE_PUBLIC_ORIGIN` из shell.
 - Владелец: `bilariuss@yandex.ru` (пароль у Алексея в хранилище, в документах не хранить).
 - Прод-реестр: **Whoami**, **Вайбик (главная)**, CMS site, **Вайбик Чат**, **Дизайн Атлас**, **Лиды Профи/YouDo** (`lead`, не isProduct). **Region** не трогаем без согласия.
-- Бэкапы: `/var/backups/vaybik` (uid 1001). Яндекс.Метрика — отложена.
+- Бэкапы: `/var/backups/vaybik` (uid 1001). Метрика на сайте — стандартный код в HTML (код в dig; на проде до «задеплой» ещё баннер).
 
 ## 5. Решения (кратко, новые — снизу)
 
@@ -91,7 +91,8 @@
 - **2026-11-21** — `/admin/services`: у чата кнопки через SSO (`/sso/chat?next=`); у «Дизайн Атлас» внешние ссылки; slug `design-atlas`; CLIENT страницу не видит (`services.manage`).
 - **2026-11-21** — Внутренний сервис «Лиды Профи/YouDo» (`slug=lead`): SSO студии `GET /admin/sso/leads?next=/manage…`, `aud: "leads"`, env `LEADS_BASE_URL` + `HUB_LEADS_SSO_SECRET` (без запасных значений). Не `isProduct`, без upsert клиентов хаба. CLIENT не видит (нет `services.manage`). Деплой SSO — после «задеплой» и когда на lead есть `/sso`.
 - **2026-11-21** — Дашборд-пульт: воркер монтирует `/proc→/host/proc:ro` и `/var→/host/disk:ro` (не весь корень хоста). Сеть из `/proc/net/dev` (+ default route). Stats: `HUB_CHAT_API_SECRET` / новый `HUB_LEADS_API_SECRET`. Region на дашборде — только статус контейнера. Деплой — после «задеплой».
-- **2026-11-22** — Доменное SEO/аналитика — модель `ServiceSeo` (1:1 с Service). Публичный JSON: `/admin/api/public/services/<slug>/seo` (+ зеркало `/seo/services/<slug>.json`). `region` → 404. Счётчики/robots/llms главной — у `vaybik-site-cms`; `SeoPage` остаётся постраничным оверрайдом. Метрика на сайте только после cookie-согласия; политика → `https://chat.vaybik.ru/privacy` (на vaybik.ru своей нет). Отдельный счётчик на сервис, не общий на все поддомены.
+- **2026-11-22** — Доменное SEO/аналитика — модель `ServiceSeo` (1:1 с Service). Публичный JSON: `/admin/api/public/services/<slug>/seo` (+ зеркало `/seo/services/<slug>.json`). `region` → 404. Счётчики/robots/llms главной — у `vaybik-site-cms`; `SeoPage` остаётся постраничным оверрайдом. Отдельный счётчик на сервис, не общий на все поддомены.
+- **2026-11-30** — Яндекс.Метрика на публичных страницах CMS: стандартный inline `tag.js` + `ym(ID,"init",…)` + noscript `watch/ID` сразу в HTML (без cookie/баннера «Принимаю»). ID только цифры из `ServiceSeo.yandexMetrika`. Preview / без ID — без счётчика. Вебмастер/GSC не трогаем.
 
 ## 6. Договорённости
 
@@ -118,6 +119,6 @@
 
 ## 8. Следующие шаги
 
-1. Алексей: ID Метрики / Вебмастер / GSC в формах сервисов (`vaybik-site-cms`, chat, design-atlas, mockup).
+1. «задеплой» хаба: Метрика без баннера (бэкап → одна сборка, `NODE_OPTIONS=--max-old-space-size=2048`); curl `/` и `/kontakty/`.
 2. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
 3. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.

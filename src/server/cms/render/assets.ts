@@ -61,7 +61,7 @@ export function assetsForTemplate(
     js.push(`/js/magic-rings.js?v=${versions.magicRingsJs}`);
     js.push(`/js/gradient-blinds.js?v=${versions.gradientBlindsJs}`);
     js.push(`/js/keysy-ii.js?v=${versions.keysyJs}`);
-    // Метрика — только после согласия (см. renderConsentAndAnalytics)
+    // Метрика — inline в document (renderYandexMetrika), без /js/metrika.js
     return { bodyClass: "svc", bodyAttrs: "", css, js };
   }
 

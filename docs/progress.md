@@ -306,5 +306,12 @@ npx lighthouse http://127.0.0.1:3000/admin --preset=desktop --only-categories=pe
 - [x] Сид `mockup`; скрипт 4-й карточки + publish (`cms-home-add-mockup-card.ts`)
 - [x] Unit: defaults/favicon/consent/public SEO/g4
 - [x] Деплой: бэкап `20261122T114344Z` → `8b56e97` (+ migrate `service_seo`) → seed:mockup → 4-я карточка; GRANT `vaybik_site` (`715d433`)
-- [ ] Алексей: ID Метрики / Вебмастер / GSC в формах сервисов
+- [x] Алексей: ID Метрики `114772632` + Вебмастер `bfbde96271db1e6a` у `vaybik-site-cms` (прод)
 - [ ] Агенты chat/mockup: промпты в `/home/deploy/staging/t45-hub-seo/`
+
+## Метрика без баннера согласия (2026-11-30)
+
+- [x] `renderYandexMetrika`: inline tag.js + ym(init) + noscript watch/ID; только цифры; public only
+- [x] Баннер `vaybik-consent` / cookie убраны; `/js/metrika.js` не подключаем
+- [x] Тесты `consent.test.ts`; dig HTML `/` и `/o-nas/` ( `/kontakty/` → 301 `/o-nas/` )
+- [ ] Прод — только после «задеплой»
