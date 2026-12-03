@@ -314,7 +314,7 @@ npx lighthouse http://127.0.0.1:3000/admin --preset=desktop --only-categories=pe
 - [x] `renderYandexMetrika`: inline tag.js + ym(init) + noscript watch/ID; только цифры; public only
 - [x] Баннер `vaybik-consent` / cookie убраны; `/js/metrika.js` не подключаем
 - [x] Тесты `consent.test.ts`; dig HTML `/` и `/o-nas/` ( `/kontakty/` → 301 `/o-nas/` )
-- [ ] Прод — только после «задеплой»
+- [ ] Прод отложен (2026-12-03): `a3c166a` в прод не выкатывать, баннер согласия на проде остаётся
 
 ## Сервис template (каталог) — 2026-11-30
 
