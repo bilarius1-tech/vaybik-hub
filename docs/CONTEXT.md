@@ -1,7 +1,7 @@
 # CONTEXT — память проекта Вайбик
 
 > Читать в начале **каждого** чата и при «открой день». Обновлять при «закрой день» и сразу после любого важного решения.
-> Здесь только факты и решения, без секретов. Последнее обновление: 2026-11-30 (сервис template в реестре; 5-я карточка в черновике dig).
+> Здесь только факты и решения, без секретов. Последнее обновление: 2026-12-03 (на главной 6 карточек, код не менялся).
 
 ## 1. Что такое Вайбик
 
@@ -37,8 +37,8 @@
 ## 4. Текущее состояние (на 2026-11-22)
 
 - Фазы 0–3 + CMS-3a на проде. Публичный **vaybik.ru = CMS** (`SITE_PROD_PRIORITY=50`). `REQUIRE_2FA=false`, `SESSION_REMEMBER_DAYS=30`.
-- Прод хаб **`8b56e97`** (+ migrate grants `715d433`): SEO сервисов, публичный `/admin/api/public/services/<slug>/seo`, зеркало `/seo/services/<slug>.json`, mockup в реестре, на главной 4 карточки. Роль `vaybik_site` — SELECT на `Service`/`ServiceSeo`.
-- Главная: блок «Наши сервисы» — 4 карточки (`g4`), 4-я → https://mockup.vaybik.ru. CSS leadweb `29aaee3`.
+- Прод хаб **`8b56e97`** (+ migrate grants `715d433`): SEO сервисов, публичный `/admin/api/public/services/<slug>/seo`, зеркало `/seo/services/<slug>.json`, mockup в реестре. Роль `vaybik_site` — SELECT на `Service`/`ServiceSeo`. Код хаба с 30.11 (Метрика без баннера) на прод ещё не выкатывали.
+- Главная: блок «Наши сервисы» — **6 карточек**, сетка 3 колонки. 4-я → https://mockup.vaybik.ru, 5-я «Каталог сайтов» → https://template.vaybik.ru, 6-я «Ядро Вайбика» → https://core.vaybik.ru (без цены). Публикация CMS `cmx7h92mk000bmxljlgr88iwi` (2026-12-03), без деплоя кода. CSS leadweb `29aaee3`. Старый скрипт `cms-home-add-template-card.ts` на проде не запускать: текст устарел, допишет лишнюю карточку.
 - Клиенты↔Чат: connect/sync, срок, удаление, статус autosave; impersonate → 200 `{redirectUrl}`; SSO `mode=client`; лендинг DEMO→ACTIVE → хаб. Виджет — `site.chatWidget` (весь сайт).
 - Доступ клиента: Invite 72 ч, `/my-services`, «Скопировать сообщение», письмо-приглашение; галочка «Отправлять письма»; cron срока 09:00 MSK.
 - **Прод env:** только `/opt/apps/vaybik-hub/.env` (compose `env_file: .env`). Dev — `/opt/vaybik-hub/.env`. Секреты SMTP не путать между ними.
@@ -95,6 +95,7 @@
 - **2026-11-22** — Доменное SEO/аналитика — модель `ServiceSeo` (1:1 с Service). Публичный JSON: `/admin/api/public/services/<slug>/seo` (+ зеркало `/seo/services/<slug>.json`). `region` → 404. Счётчики/robots/llms главной — у `vaybik-site-cms`; `SeoPage` остаётся постраничным оверрайдом. Отдельный счётчик на сервис, не общий на все поддомены.
 - **2026-11-30** — Яндекс.Метрика на публичных страницах CMS: стандартный inline `tag.js` + `ym(ID,"init",…)` + noscript `watch/ID` сразу в HTML (без cookie/баннера «Принимаю»). ID только цифры из `ServiceSeo.yandexMetrika`. Preview / без ID — без счётчика. Вебмастер/GSC не трогаем.
 - **2026-11-30** — Сервис `template` (Вайбик каталог): type EXTERNAL, containerNames=[], sortOrder=7, isDeployed=false; ServiceSeo без Метрики/Вебмастера. 5-я карточка «Наши сервисы» — только черновик dig до картинки; главную не публиковали.
+- **2026-12-03** — Главная опубликована из CMS без правки кода: 6 карточек, сетка 3. «Каталог сайтов» (цена «Бесплатно», https://template.vaybik.ru) и «Ядро Вайбика» (цены нет, https://core.vaybik.ru). Медиа: `/media/cmx7h92cv0001mxljwb2u51j6/v1/orig.jpg`, `/media/cmx7h92kw0003mxljgoz3ozfu/v1/orig.jpg`. Картинки в git не клали. Dig-черновик со старым текстом каталога не публиковали.
 
 ## 6. Договорённости
 
@@ -121,7 +122,6 @@
 
 ## 8. Следующие шаги
 
-1. Картинка для 5-й карточки каталога → media + карточка → publish главной (после «задеплой» / согласия).
-2. «задеплой» хаба: Метрика без баннера + скрипты seed:template (бэкап → одна сборка); curl `/` и `/kontakty/`.
-3. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
-4. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.
+1. «задеплой» хаба: Метрика без баннера (бэкап → одна сборка); curl `/` и `/o-nas/`. Скрипт `cms-home-add-template-card.ts` на проде не запускать.
+2. Промпты агентам chat/mockup: `/home/deploy/staging/t45-hub-seo/PROMPT_CHAT_SEO.md`, `PROMPT_MOCKUP_SEO.md`.
+3. Smoke SSO лидов; чат `hubAdminBaseUrl()` — позже. PARTNER / CMS-2b — позже.

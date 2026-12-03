@@ -320,6 +320,6 @@ npx lighthouse http://127.0.0.1:3000/admin --preset=desktop --only-categories=pe
 
 - [x] Сид `seed:template` (EXTERNAL, sortOrder 7, isDeployed=false); ServiceSeo без Метрики/Вебмастера
 - [x] Запись в dig + prod реестре; публичный `/admin/api/public/services/template/seo` = 200
-- [x] Скрипт 5-й карточки `cms-home-add-template-card.ts`; черновик dig без media / без publish
-- [ ] Картинка media → publish главной (после файла + «задеплой»)
+- [x] Скрипт 5-й карточки `cms-home-add-template-card.ts`; черновик dig без media / без publish (текст потом устарел — на проде не запускать)
+- [x] 2026-12-03: медиа + 6 карточек на проде, главная опубликована без деплоя кода (каталог и ядро)
 - [x] isDeployed=true на проде (`cmx31551b0000crwfeg80pz3t`); хаб не деплоили
