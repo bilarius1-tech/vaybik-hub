@@ -22,6 +22,25 @@ export function renderFaviconLinks(
   favicon: SiteFaviconRender | null | undefined,
   fallbackSvg: string,
 ): string {
+  const hasOwn = Boolean(
+    favicon &&
+      (favicon.svg ||
+        favicon.ico ||
+        favicon.png32 ||
+        favicon.appleTouch180 ||
+        favicon.manifest),
+  );
+  // vaybik.ru без своей иконки в админке: комплект с котиком по стандарту Яндекса.
+  if (!hasOwn) {
+    return [
+      '<link rel="icon" href="/favicon.ico?v=2" sizes="any">',
+      '<link rel="icon" type="image/png" sizes="120x120" href="/favicon-120x120.png?v=2">',
+      '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">',
+      '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2">',
+      '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">',
+      '<link rel="manifest" href="/site.webmanifest">',
+    ].join("\n");
+  }
   const parts: string[] = [];
   if (favicon?.svg) {
     parts.push(
